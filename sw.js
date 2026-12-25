@@ -1,6 +1,6 @@
 /* Service Worker — 알바 주휴수당·4대보험 계산기 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'ptc-pwa-20261221a';
+var VERSION = 'ptc-pwa-20261226a';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
