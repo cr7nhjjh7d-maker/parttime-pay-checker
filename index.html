@@ -255,6 +255,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 .ht-num { margin: 0 0 4px; font-family: var(--f-num); font-size: clamp(28px, 8vw, 38px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--ink); }
 .ht-note { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .est-warn { margin: 8px 0; padding: 8px 10px; background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 10px; color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+/* 기준일 경과 경고 배지: amber(30~59일) · red(60일 이상) — 글자색은 항상 --ink (대비 4.5:1 이상) */
+.asof-badge { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--warn); border-left-width: 5px; background: var(--warn-soft); color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.asof-badge.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+.asof-badge.is-danger { border-color: var(--bad); background: var(--bad-soft); }
+/* 결과 화면 상단 공식 기관 직행 버튼 */
+.official-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.official-title { flex: 1 1 100%; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.official-link { flex: 1 1 210px; min-height: 46px; padding: 8px 10px; font-size: 13px; text-align: left; justify-content: flex-start; gap: 6px; }
 .ht-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
 .stat span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
@@ -1161,6 +1169,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           </div>
         </div>
         <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
+        <p class="asof-badge" data-asof-badge hidden role="note"></p>
         <div class="prev-badges">
           <span class="pill" id="prevHol"></span>
           <span class="pill" id="prevMin"></span>
@@ -1366,6 +1375,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <h2 class="h2" data-i18n="res.h1"></h2>
         </div>
         <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
+        <p class="asof-badge" data-asof-badge hidden role="note"></p>
+        <div class="official-row" role="group" data-i18n-aria="res.officialAria">
+          <span class="official-title" data-i18n="res.officialTitle"></span>
+          <a class="btn ghost official-link" href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov1"></span><span aria-hidden="true">↗</span></a>
+          <a class="btn ghost official-link" href="https://labor.moel.go.kr/minwonSysInfo/wagesolway.do" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov2"></span><span aria-hidden="true">↗</span></a>
+        </div>
 
         <section class="stampcard" id="holCard">
           <div class="stamp-top">
@@ -1699,6 +1714,12 @@ I18N.ko = {
     "previewLabel": "월 예상 실수령액",
     "previewNote": "2026년 확정 4대보험 요율 · 세전 기준 · 소득세 0원 가정",
     "estWarn": "⚠️ 참고용 추정입니다. 실제 금액·자격과 다를 수 있으니 신청·계약 전 공식 기관에서 꼭 최종 확인하세요.",
+    "asOfWarn": "⏳ 기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+    "asOfDanger": "⚠️ 기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요",
+    "officialTitle": "공식 기관에서 바로 확인",
+    "officialAria": "공식 기관 링크",
+    "gov1": "최저임금위원회 — 최저임금 확인",
+    "gov2": "고용노동부 — 임금체불 신고·상담",
     "take4": "4대보험 근로자",
     "take33": "3.3% 프리랜서",
     "perMonth": "월",
@@ -2215,6 +2236,12 @@ I18N.en = {
     "previewLabel": "Estimated monthly take-home pay",
     "previewNote": "2026 confirmed insurance rates · before tax · assumes ₩0 income tax",
     "estWarn": "⚠️ Estimate only. Actual amounts and eligibility may differ — always verify with the official agency first.",
+    "asOfWarn": "⏳ {n} days since the reference date — we recommend checking the latest figures",
+    "asOfDanger": "⚠️ {n} days since the reference date — rules may have changed; please confirm on the official site",
+    "officialTitle": "Check directly with the official agency",
+    "officialAria": "Official agency links",
+    "gov1": "Minimum Wage Commission — minimum wage",
+    "gov2": "Ministry of Employment and Labor — unpaid wage report & counseling",
     "take4": "Insured employee",
     "take33": "3.3% freelance",
     "perMonth": "month",
@@ -2731,6 +2758,12 @@ I18N.ja = {
     "previewLabel": "月の予想手取り額",
     "previewNote": "2026年確定の4大保険料率 · 税引き前 · 所得税0ウォン前提",
     "estWarn": "⚠️ 参考用の試算です。実際の金額と異なるため、申請・契約前に公式機関でご確認ください。",
+    "asOfWarn": "⏳ 基準日から{n}日経過 — 最新の基準をご確認ください",
+    "asOfDanger": "⚠️ 基準日から{n}日経過 — 規定変更の可能性が高いため、公式サイトで必ずご確認ください",
+    "officialTitle": "公式機関ですぐ確認",
+    "officialAria": "公式機関リンク",
+    "gov1": "最低賃金委員会 — 最低賃金の確認",
+    "gov2": "雇用労働部 — 賃金未払いの申告・相談",
     "take4": "4大保険の労働者",
     "take33": "3.3%フリーランス",
     "perMonth": "月",
@@ -3247,6 +3280,12 @@ I18N.zh = {
     "previewLabel": "月预计到手工资",
     "previewNote": "2026年确认的四大保险率 · 税前 · 假设所得税0韩元",
     "estWarn": "⚠️ 仅供参考估算。实际金额与资格可能不同，申请或签约前请务必向官方机构最终核实。",
+    "asOfWarn": "⏳ 距基准日已过 {n} 天 — 建议确认最新标准",
+    "asOfDanger": "⚠️ 距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认",
+    "officialTitle": "前往官方机构直接确认",
+    "officialAria": "官方机构链接",
+    "gov1": "最低工资委员会 — 最低工资查询",
+    "gov2": "雇佣劳动部 — 拖欠工资举报·咨询",
     "take4": "四大保险劳动者",
     "take33": "3.3%自由职业",
     "perMonth": "月",
@@ -4005,9 +4044,23 @@ var PTC_ENGINE = (function () {
     };
   }
 
+  /* 기준일(asOf, YYYY-MM-DD) 경과 일수와 경고 단계
+     · 30일 미만 none · 30~59일 warn · 60일 이상 danger
+     · nowMs 를 주면 그 시각으로 계산한다(단위 테스트에서 날짜를 고정할 때 사용). */
+  function asOfAge(asOf, nowMs) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asOf == null ? '' : asOf));
+    if (!m) return { days: null, level: 'none' };
+    var t0 = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var now = (typeof nowMs === 'number' && isFinite(nowMs)) ? new Date(nowMs) : new Date();
+    var t1 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((t1 - t0) / 86400000);
+    return { days: days, level: days >= 60 ? 'danger' : (days >= 30 ? 'warn' : 'none') };
+  }
+
   return {
     normalize: normalize,
     evaluate: evaluate,
+    asOfAge: asOfAge,
     _clamp: clamp,
     _floor10: floor10
   };
@@ -4262,6 +4315,22 @@ var PTC_ENGINE = (function () {
     for (var m = 0; m < pl.length; m++) pl[m].hidden = pl[m].getAttribute('data-lang') !== state.lang;
     var meta = D.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0E1412' : (state.theme === 'sepia' ? '#EDE1C3' : '#F3F0E8'));
+    renderAsOfBadges();
+  }
+
+  /* ── 기준일 경과 배지: 30~59일 주의(amber) · 60일 이상 경고(red) · 30일 미만 숨김 ── */
+  function renderAsOfBadges() {
+    var nodes = D.querySelectorAll('[data-asof-badge]');
+    if (!nodes.length) return;
+    var a = E.asOfAge(DATA.ASOF, Date.now());
+    var show = a.days !== null && a.level !== 'none';
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!show) { n.hidden = true; n.textContent = ''; n.className = 'asof-badge'; continue; }
+      n.hidden = false;
+      n.className = 'asof-badge ' + (a.level === 'danger' ? 'is-danger' : 'is-warn');
+      n.textContent = T(a.level === 'danger' ? 'res.asOfDanger' : 'res.asOfWarn', { n: a.days });
+    }
   }
 
   function setLang(lang) {
@@ -4367,6 +4436,7 @@ var PTC_ENGINE = (function () {
     renderChecklist();
   }
   function renderAll() {
+    renderAsOfBadges();
     renderPreview();
     renderResult();
     renderCompare();
